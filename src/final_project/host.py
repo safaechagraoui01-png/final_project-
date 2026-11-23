@@ -23,11 +23,10 @@ class Host:
         The bid format and spread calculation follow the project brief.
         """
         opportunities = set()
-        for owned_place_id in self.assets:
-            owned_place = self.city.places[owned_place_id]
-            opportunities.update(owned_place.neighbours)
-
-        opportunities.difference_update(self.assets)
+        for place_id in self.assets:
+            for neighbour_id in self.city.places[place_id].neighbours:
+                if neighbour_id not in self.assets:
+                    opportunities.add(neighbour_id)
         bids = []
 
         for place_id in sorted(opportunities):
