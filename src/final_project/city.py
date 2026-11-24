@@ -41,7 +41,7 @@ class City:
                 sold_places.add(bid["place_id"])
         return transactions
     def execute_transactions(self,transactions):
-        for t in transactions: 
+        for t in transactions:
             buyer = self.hosts[t["buyer_id"]]
             seller = self.hosts[t["seller_id"]]
             place = self.places[t["place_id"]]
@@ -52,7 +52,7 @@ class City:
 
             place.host_id = buyer.host_id
             place.price[self.step] = t["bid_price"]
-         
+
     def clear_market(self):
     # Collect the bids of every host in one list
         bids = []
@@ -64,4 +64,15 @@ class City:
         if len(transactions) > 0:
             self.execute_transactions(transactions)
         return transactions
-    # TODO: iterate (Carlos)
+
+    def iterate(self):
+        # Advance one month
+        self.step += 1
+        # New occupancy for every place
+        for place in self.places:
+            place.update_occupancy()
+        # New profits for every host
+        for host in self.hosts:
+            host.update_profits()
+        # Run the market for this month and return its interactions
+        return self.clear_market()
