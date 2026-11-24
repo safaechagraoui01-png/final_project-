@@ -53,6 +53,15 @@ class City:
             place.host_id = buyer.host_id
             place.price[self.step] = t["bid_price"]
          
-    # TODO: execute_transactions (Jacob)
-    # TODO: clear_market (Jacob)
+    def clear_market(self):
+    # Collect the bids of every host in one list
+        bids = []
+        for host in self.hosts:
+            bids = bids + host.make_bids()
+    # Sort, filter and approve them
+        transactions = self.approve_bids(bids)
+    # Execute only if something was approved
+        if len(transactions) > 0:
+            self.execute_transactions(transactions)
+        return transactions
     # TODO: iterate (Carlos)
