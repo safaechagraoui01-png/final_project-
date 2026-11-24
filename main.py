@@ -19,6 +19,17 @@ city.initialize()
 for i in range (180):
     transactions = city.iterate()
 
-# TODO: Wealth of each host
+# Wealth = current profits + most recent sale price of every place the host owns
+rows = []
+for host in city.hosts:
+    property_value = 0
+    for pid in host.assets: 
+        place = city.places[pid]
+        latest_step=max(place.price)  #max() of a dictionary gives its largest key
+        property_value = property_value + place.price[latest_step]
+    wealth = host.profits + property_value
+    rows.append({"host_id": host.host_id, "area": host.area, "wealth": wealth})
+
+    wealth_df = pd.DataFrame(rows)
 # TODO: Requested graph (reports/graph1.png)
 # TODO: Proposed graph (reports/graph2_v0.png)
