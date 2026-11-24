@@ -21,6 +21,7 @@ class City:
         Create on Place per grid cell and one Host owning each place.
         """
         n = self.size
+        # One place per grid cell, its first owner has the same id
         places = [Place(place_id=x, host_id=x, city=self) for x in range (n*n)]
         for place in places:
             place.setup()
@@ -30,6 +31,8 @@ class City:
         self.hosts = hosts
 
     def approve_bids(self,bids):
+        """Sort the bids highest to lowest and approve each one only if the buyer hasn't bought this month and the place hasn't been sold this month. 
+        Returns the list of approved transactions."""
         # With no bids, there is nothing to approve
         # (an empty DataFrame has no "spread" column to sort by)
         if len(bids) == 0:
@@ -51,6 +54,7 @@ class City:
         return transactions
 
     def execute_transactions(self,transactions):
+        """For each approved transaction, the buyer pays the seller, the place changes owner, and the sale price is recorded at the current step."""
         for t in transactions:
             buyer = self.hosts[t["buyer_id"]]
             seller = self.hosts[t["seller_id"]]
@@ -64,6 +68,8 @@ class City:
             place.price[self.step] = t["bid_price"]
 
     def clear_market(self):
+        """Collect every host's bids, approve them, and execute the approved ones. 
+        Returns the list of transactions."""
     # Collect the bids of every host in one list
         bids = []
         for host in self.hosts:
