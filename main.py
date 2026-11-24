@@ -1,6 +1,12 @@
 # TODO: Add docstring and explanatory comments
 import random
-from final_project.py import City
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+from final_project.city import City
+
 
 random.seed(2026) # Same seed gives same draws, so the result are reproducible. It must come before city.initialize(), because setup() draws the rates.
 
