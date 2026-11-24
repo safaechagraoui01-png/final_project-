@@ -20,7 +20,39 @@ class City:
         hosts = [Host(host_id=x, place=places[x], city=self) for x in range(n*n)]
         self.hosts = hosts
 
-    # TODO: approve_bids (Jacob)
+    def approve_bids(self,bids):
+        # With no bids, there is nothing to approve
+        # (an empty DataFrame has no "spread" column to sort by)
+        if len(bids) == 0:
+            return []
+        # Convert the bids to a DataFrame and sort by spread, highest first
+        df = pd.DataFrame(bids)
+        df = df.sort_values("spread", ascending=False)
+
+        transactions = []
+        used_buyers = set() # a buyer can purchase at most one place
+        sold_places = set() # each place can be sold only once per iteration
+        # df.index keeps each bid's position in the original list
+        for i in df.index:
+            bid = bids[i]
+            if bid["buyer_id"] not in used_buyers and bid["place_id"] not in sold_places:
+                transactions.append(bid)
+                used_buyers.add(bid["buyer_id"])
+                sold_places.add(bid["place_id"])
+        return transactions
+    def execute_transactions(self,transactions):
+        for t in transactions: 
+            buyer = self.hosts[t["buyer_id"]]
+            seller = self.hosts[t["seller_id"]]
+            place = self.places[t["place_id"]]
+            # The buyer pays the bid price and gains the property
+            buyer.profits = buyer.profits - t["bid_price"]
+            seller.assets.remove(place.place_id)
+            # New owner, and the sale price recorded at the current step
+
+            place.host_id = buyer.host_id
+            place.price[self.step] = t["bid_price"]
+         
     # TODO: execute_transactions (Jacob)
     # TODO: clear_market (Jacob)
     # TODO: iterate (Carlos)
