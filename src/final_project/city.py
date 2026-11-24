@@ -1,16 +1,25 @@
-# TODO: Add docsttring and explanatory comments
+"""
+City class: the grid of places and hosts, and the monthly property market.
+"""
 import pandas as pd
 
 from final_project.host import Host
 from final_project.place import Place
 
 class City:
+    """ The whole simulation: a size x sixe grid of places, their hosts, and the marktet"""
     def __init__(self, size, area_rates):
+        """
+        Store the grid size and each area's nightly rate range, starting at step 0.
+        """
         self.size = size
         self.area_rates = area_rates
         self.step = 0 # the simulation starts at iteration zero
 
     def initialize(self):
+        """
+        Create on Place per grid cell and one Host owning each place.
+        """
         n = self.size
         places = [Place(place_id=x, host_id=x, city=self) for x in range (n*n)]
         for place in places:
@@ -40,6 +49,7 @@ class City:
                 used_buyers.add(bid["buyer_id"])
                 sold_places.add(bid["place_id"])
         return transactions
+
     def execute_transactions(self,transactions):
         for t in transactions:
             buyer = self.hosts[t["buyer_id"]]
@@ -66,6 +76,10 @@ class City:
         return transactions
 
     def iterate(self):
+        """
+        Advance one month: update occupancy and profits, then clear the market.
+        Returns the list of transactions made this month.
+        """
         # Advance one month
         self.step += 1
         # New occupancy for every place
