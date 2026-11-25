@@ -8,4 +8,4 @@ __pycache__/
 # VS Code's settings for this folder (each person has their own)
 .vscode/
 # Mac's hidden Finder file
-.DS_store
+.DS_Store
