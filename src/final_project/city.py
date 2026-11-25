@@ -31,7 +31,7 @@ class City:
         self.hosts = hosts
 
     def approve_bids(self,bids):
-        """Sort the bids highest to lowest and approve each one only if the buyer hasn't bought this month and the place hasn't been sold this month. 
+        """Sort the bids highest to lowest and approve each one only if the buyer hasn't bought this month and the place hasn't been sold this month.
         Returns the list of approved transactions."""
         # With no bids, there is nothing to approve
         # (an empty DataFrame has no "spread" column to sort by)
@@ -60,15 +60,24 @@ class City:
             seller = self.hosts[t["seller_id"]]
             place = self.places[t["place_id"]]
             # The buyer pays the bid price and gains the property
+
+            # buyer.profits = buyer.profits - t["bid_price"] --> These line give an error
+            # seller.assets.remove(place.place_id) --> These line give an error.
+
+            # Money: the buyer pays and the seller receives the bid price
             buyer.profits = buyer.profits - t["bid_price"]
+            seller.profits = seller.profits + t["bid_price"]
+            # Owenership: the place moves from the seller to the buyer
             seller.assets.remove(place.place_id)
+            buyer.assets.add(place.place_id)
+
             # New owner, and the sale price recorded at the current step
 
             place.host_id = buyer.host_id
             place.price[self.step] = t["bid_price"]
 
     def clear_market(self):
-        """Collect every host's bids, approve them, and execute the approved ones. 
+        """Collect every host's bids, approve them, and execute the approved ones.
         Returns the list of transactions."""
     # Collect the bids of every host in one list
         bids = []
