@@ -21,9 +21,14 @@ area_rates={
 city = City (size =10, area_rates=area_rates)
 city.initialize()
 
-# 15 years of monthly steps
-for i in range (180):
+# 15 years of monthly steps, recording the average latest sale price
+avg_price_per_step=[]
+for i in range(180):
     transactions = city.iterate()
+    total = 0
+    for place in city.places:
+        total = total + place.price[max(place.price)]  # max() of a dictionary gives its largest key
+    avg_price_per_step.append({"step": city.step, "avg_price": total/len(city.places)})
 
 # Wealth = current profits + most recent sale price of every place the host owns
 rows = []
@@ -58,4 +63,16 @@ plt.savefig("reports/graph1.png")
 plt.close() # start the next graph with a clean figure
 
 
-# TODO: Proposed graph (reports/graph2_v0.png)
+# graph2_v0: average latest sale price of all places, month by month
+price_df = pd.DataFrame(avg_price_per_step)
+price_df["avg_price_m"] = price_df["avg_price"]/1_000_000 # average price in millions
+price_df.plot(kind="line", x="step", y="avg_price_m", legend=False, figsize=(10, 5),
+              title="Average property price over 15 years")
+plt.xlabel("Months")
+plt.ylabel("Average latest sale price(millions)")
+plt.ylim(0, 6) # same scale for v0 and v1, so they can be compared
+plt.tight_layout() # keep labels inside the image
+plt.savefig("reports/graph2_v0.png")
+plt.close() # start the next graph with a clean figure
+
+
