@@ -36,8 +36,8 @@ for host in city.hosts:
     wealth = host.profits + property_value
     rows.append({"host_id": host.host_id, "area": host.area, "wealth": wealth})
 
-    wealth_df = pd.DataFrame(rows)
-# One bar per host, sorted from smalles to largest wealth
+wealth_df = pd.DataFrame(rows)
+# One bar per host, sorted from smallest to largest wealth
 graph_df = wealth_df.sort_values(by="wealth")
 graph_df["rank"] = range(len(graph_df))     # position after sorting
 graph_df["area"] = graph_df["area"].astype(str)  # so seaborn treats areas as categories
