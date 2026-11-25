@@ -51,4 +51,5 @@ plt.xticks([])  # hide the 100 crowded host labels
 plt.savefig("reports/graph1.png")
 plt.close() # start the next graph with a clean figure
 
+
 # TODO: Proposed graph (reports/graph2_v0.png)
