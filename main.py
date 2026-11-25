@@ -40,14 +40,20 @@ wealth_df = pd.DataFrame(rows)
 # One bar per host, sorted from smallest to largest wealth
 graph_df = wealth_df.sort_values(by="wealth")
 graph_df["rank"] = range(len(graph_df))     # position after sorting
-graph_df["area"] = graph_df["area"].astype(str)  # so seaborn treats areas as categories
+graph_df["wealth_m"] = graph_df["wealth"]/1_000_000 # wealth in millions
+area_names = {0: "0:bottom-left", 1: "1: bottom-right", 2: "2:top-left", 3:"top-right"}
+graph_df["area"] = graph_df["area"].replace(area_names)  # names instead of numbers
 
 # Bar height = wealth, bar colour = area of origin
-sns.barplot(data=graph_df, x="rank", y="wealth", hue="area")
+plt.figure(figssize=(12,5)) # wider figure so 100 bars fit
+sns.barplot(data=graph_df, x="rank", y="wealth_m", hue="area",
+            hue_order=list(area_names.values())) # legend in order of 0,1,2,3
 plt.title("Host wealth after 15 years, by area of origin")
 plt.xlabel("Hosts, sorted from least to most wealthy")
-plt.ylabel("Wealth (profits + latest sale price of owned places)")
+plt.ylabel("Wealth (millions)")
 plt.xticks([])  # hide the 100 crowded host labels
+plt.legend(title="Area of origin")
+plt.tight_layout() # keep labels inside the image
 plt.savefig("reports/graph1.png")
 plt.close() # start the next graph with a clean figure
 
