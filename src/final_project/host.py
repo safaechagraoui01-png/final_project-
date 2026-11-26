@@ -40,7 +40,7 @@ class Host:
                     "spread": self.profits - ask_price,
                     # v0 (original rule): the host bids all its profits
                     # "bid_price": self.profits,
-                    # v1 (new rule): the host bids halfaway between the asking price and its profits
+                    # v1 (new rule): the host bids halfway between the asking price and its profits
                     "bid_price": ask_price + (self.profits - ask_price)/2
                 })
         return bids
