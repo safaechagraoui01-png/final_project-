@@ -1,4 +1,8 @@
-# TODO: Add docstring and explanatory comments
+"""
+Run the Airbnb-style city simulation for 15 years (180 monthly steps) and save the graphs to the reports/ folder.
+
+Run from the repo's top folder with: python main.py
+"""
 import random
 
 import matplotlib.pyplot as plt
@@ -10,7 +14,7 @@ from final_project.city import City
 
 random.seed(2026) # Same seed gives same draws, so the result are reproducible. It must come before city.initialize(), because setup() draws the rates.
 
-# Nightly rate range for each area
+# Nightly rate range for each area (from the brief)
 area_rates={
     0: (100,200),
     1: (50,250),
@@ -18,6 +22,7 @@ area_rates={
     3: (150,450),
 }
 
+# Build the 10x10 city: one place and one host per cell
 city = City (size =10, area_rates=area_rates)
 city.initialize()
 
@@ -42,7 +47,7 @@ for host in city.hosts:
     rows.append({"host_id": host.host_id, "area": host.area, "wealth": wealth})
 
 wealth_df = pd.DataFrame(rows)
-# One bar per host, sorted from smallest to largest wealth
+# Graph: 1: One bar per host, sorted from smallest to largest wealth
 graph_df = wealth_df.sort_values(by="wealth")
 graph_df["rank"] = range(len(graph_df))     # position after sorting
 graph_df["wealth_m"] = graph_df["wealth"]/1_000_000 # wealth in millions
