@@ -7,7 +7,7 @@ from final_project.host import Host
 from final_project.place import Place
 
 class City:
-    """ The whole simulation: a size x sixe grid of places, their hosts, and the market"""
+    """ The whole simulation: a size x size grid of places, their hosts, and the market"""
     def __init__(self, size, area_rates):
         """
         Store the grid size and each area's nightly rate range, starting at step 0.
@@ -22,7 +22,7 @@ class City:
         """
         n = self.size
         # One place per grid cell, its first owner has the same id
-        places = [Place(place_id=x, host_id=x, city=self) for x in range (n*n)]
+        places = [Place(place_id=x, host_id=x, city=self) for x in range(n*n)]
         for place in places:
             place.setup()
         self.places = places
@@ -59,9 +59,7 @@ class City:
             buyer = self.hosts[t["buyer_id"]]
             seller = self.hosts[t["seller_id"]]
             place = self.places[t["place_id"]]
-            # The buyer pays the bid price and gains the property
-
-            # Money: the buyer pays and the seller receives the bid price
+             # Money: the buyer pays and the seller receives the bid price
             buyer.profits = buyer.profits - t["bid_price"]
             seller.profits = seller.profits + t["bid_price"]
             # Ownership: the place moves from the seller to the buyer
@@ -100,5 +98,5 @@ class City:
         # New profits for every host
         for host in self.hosts:
             host.update_profits()
-        # Run the market for this month and return its interactions
+        # Run the market for this month and return its transactions
         return self.clear_market()
