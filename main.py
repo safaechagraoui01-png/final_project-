@@ -12,22 +12,22 @@ import seaborn as sns
 from final_project.city import City
 
 
-random.seed(2026) # Same seed gives same draws, so the result are reproducible. It must come before city.initialize(), because setup() draws the rates.
+random.seed(2026) # Same seed gives same draws, so the results are reproducible. It must come before city.initialize(), because setup() draws the rates.
 
 # Nightly rate range for each area (from the brief)
-area_rates={
-    0: (100,200),
-    1: (50,250),
+area_rates = {
+    0: (100, 200),
+    1: (50, 250),
     2: (250, 350),
-    3: (150,450),
+    3: (150, 450),
 }
 
 # Build the 10x10 city: one place and one host per cell
-city = City (size =10, area_rates=area_rates)
+city = City (size = 10, area_rates = area_rates)
 city.initialize()
 
 # 15 years of monthly steps, recording the average latest sale price
-avg_price_per_step=[]
+avg_price_per_step = []
 for i in range(180):
     transactions = city.iterate()
     total = 0
@@ -41,13 +41,13 @@ for host in city.hosts:
     property_value = 0
     for pid in host.assets:
         place = city.places[pid]
-        latest_step=max(place.price)  #max() of a dictionary gives its largest key
+        latest_step = max(place.price)  # max() of a dictionary gives its largest key
         property_value = property_value + place.price[latest_step]
     wealth = host.profits + property_value
     rows.append({"host_id": host.host_id, "area": host.area, "wealth": wealth})
 
 wealth_df = pd.DataFrame(rows)
-# Graph: 1: One bar per host, sorted from smallest to largest wealth
+# graph1: One bar per host, sorted from smallest to largest wealth
 graph_df = wealth_df.sort_values(by="wealth")
 graph_df["rank"] = range(len(graph_df))     # position after sorting
 graph_df["wealth_m"] = graph_df["wealth"]/1_000_000 # wealth in millions
@@ -74,7 +74,7 @@ price_df["avg_price_m"] = price_df["avg_price"]/1_000_000 # average price in mil
 price_df.plot(kind="line", x="step", y="avg_price_m", legend=False, figsize=(10, 5),
               title="Average property price over 15 years")
 plt.xlabel("Months")
-plt.ylabel("Average latest sale price(millions)")
+plt.ylabel("Average latest sale price (millions)")
 plt.ylim(0, 6) # same scale for v0 and v1, so they can be compared
 plt.tight_layout() # keep labels inside the image
 plt.savefig("reports/graph2_v0.png")
