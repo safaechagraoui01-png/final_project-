@@ -39,6 +39,9 @@ class Host:
                     "seller_id": place.host_id,
                     "buyer_id": self.host_id,
                     "spread": self.profits - ask_price,
-                    "bid_price": self.profits,
+                    # v0 (original rule): the host bids all its profits
+                    # "bid_price": self.profits,
+                    # v1 (new rule): the host bids halfway between the asking price and its profits
+                    "bid_price": ask_price + (self.profits - ask_price)/2
                 })
         return bids

@@ -7,7 +7,7 @@ from final_project.host import Host
 from final_project.place import Place
 
 class City:
-    """ The whole simulation: a size x sixe grid of places, their hosts, and the marktet"""
+    """ The whole simulation: a size x size grid of places, their hosts, and the market"""
     def __init__(self, size, area_rates):
         """
         Store the grid size and each area's nightly rate range, starting at step 0.
@@ -18,11 +18,11 @@ class City:
 
     def initialize(self):
         """
-        Create on Place per grid cell and one Host owning each place.
+        Create one Place per grid cell and one Host owning each place.
         """
         n = self.size
         # One place per grid cell, its first owner has the same id
-        places = [Place(place_id=x, host_id=x, city=self) for x in range (n*n)]
+        places = [Place(place_id=x, host_id=x, city=self) for x in range(n*n)]
         for place in places:
             place.setup()
         self.places = places
@@ -31,7 +31,7 @@ class City:
         self.hosts = hosts
 
     def approve_bids(self,bids):
-        """Sort the bids highest to lowest and approve each one only if the buyer hasn't bought this month and the place hasn't been sold this month. 
+        """Sort the bids highest to lowest and approve each one only if the buyer hasn't bought this month and the place hasn't been sold this month.
         Returns the list of approved transactions."""
         # With no bids, there is nothing to approve
         # (an empty DataFrame has no "spread" column to sort by)
@@ -59,24 +59,28 @@ class City:
             buyer = self.hosts[t["buyer_id"]]
             seller = self.hosts[t["seller_id"]]
             place = self.places[t["place_id"]]
-            # The buyer pays the bid price and gains the property
+             # Money: the buyer pays and the seller receives the bid price
             buyer.profits = buyer.profits - t["bid_price"]
+            seller.profits = seller.profits + t["bid_price"]
+            # Ownership: the place moves from the seller to the buyer
             seller.assets.remove(place.place_id)
+            buyer.assets.add(place.place_id)
+
             # New owner, and the sale price recorded at the current step
 
             place.host_id = buyer.host_id
             place.price[self.step] = t["bid_price"]
 
     def clear_market(self):
-        """Collect every host's bids, approve them, and execute the approved ones. 
+        """Collect every host's bids, approve them, and execute the approved ones.
         Returns the list of transactions."""
-    # Collect the bids of every host in one list
+        # Collect the bids of every host in one list
         bids = []
         for host in self.hosts:
             bids = bids + host.make_bids()
-    # Sort, filter and approve them
+        # Sort, filter and approve them
         transactions = self.approve_bids(bids)
-    # Execute only if something was approved
+        # Execute only if something was approved
         if len(transactions) > 0:
             self.execute_transactions(transactions)
         return transactions
@@ -94,5 +98,5 @@ class City:
         # New profits for every host
         for host in self.hosts:
             host.update_profits()
-        # Run the market for this month and return its interactions
+        # Run the market for this month and return its transactions
         return self.clear_market()
