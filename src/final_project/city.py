@@ -48,6 +48,19 @@ class City:
         for i in df.index:
             bid = bids[i]
             if bid["buyer_id"] not in used_buyers and bid["place_id"] not in sold_places:
+            # v0 (original rule, active): the winner pays its own bid, which is all its profits.
+                # v1 (proposed rule, used for graph2_v1.png): second-price auction. The winner
+                # pays the highest competing bid for this place (or the asking price if nobody
+                # else bid), and never more than its own bid. To use it, uncomment the 9 lines below.
+                # place = self.places[bid["place_id"]]
+                # ask_price = place.price[max(place.price)]
+                # other_bids = [b["bid_price"] for b in bids
+                #               if b["place_id"] == bid["place_id"] and b["buyer_id"] != bid["buyer_id"]]
+                # if len(other_bids) > 0:
+                #     second_price = max(other_bids)
+                # else:
+                #     second_price = ask_price
+                # bid["bid_price"] = max(ask_price, min(bid["bid_price"], second_price))
                 transactions.append(bid)
                 used_buyers.add(bid["buyer_id"])
                 sold_places.add(bid["place_id"])
