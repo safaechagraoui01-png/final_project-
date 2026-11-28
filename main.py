@@ -26,14 +26,17 @@ area_rates = {
 city = City (size = 10, area_rates = area_rates)
 city.initialize()
 
-# 15 years of monthly steps, recording the average latest sale price
-avg_price_per_step = []
+# 15 years of monthly steps, recording each month the average latest sale price and how many hosts still own at least one place
+graph2_rows = []
 for i in range(180):
     transactions = city.iterate()
     total = 0
     for place in city.places:
-        total = total + place.price[max(place.price)]  # max() of a dictionary gives its largest key
-    avg_price_per_step.append({"step": city.step, "avg_price": total/len(city.places)})
+        total = total + place.price[max(place.price)] # max() of dictionary gives its largest key
+    owners = len([host for host in city.hosts if len(host.assets) > 0])
+    graph2_rows.append({"step": city.step,
+                        "avg_price_m": total/len(city.places)/1_000_000, # average price in millions
+                         "owners": owners})
 
 # Wealth = current profits + most recent sale price of every place the host owns
 rows = []
@@ -68,16 +71,29 @@ plt.savefig("reports/graph1.png")
 plt.close() # start the next graph with a clean figure
 
 
-# graph2_v0: average latest sale price of all places, month by month
-price_df = pd.DataFrame(avg_price_per_step)
-price_df["avg_price_m"] = price_df["avg_price"]/1_000_000 # average price in millions
-price_df.plot(kind="line", x="step", y="avg_price_m", legend=False, figsize=(10, 5),
-              title="Average property price over 15 years")
-plt.xlabel("Months")
-plt.ylabel("Average latest sale price (millions)")
-plt.ylim(0, 6) # same scale for v0 and v1, so they can be compared
-plt.tight_layout() # keep labels inside the image
+# graph2_v0: two panels, average property price and number of hosts who still own a place
+graph2_df = pd.DataFrame(graph2_rows)
+fig, axes = plt.subplots(1, 2, figsize=(13, 5))
+graph2_df.plot(kind="line",
+               x="step",
+               y="avg_price_m",
+               legend=False,
+               ax=axes[0],
+               title="Average property price")
+axes[0].set_xlabel("Month")
+axes[0].set_ylabel("Average latest sale price (millions)")
+axes[0].set_ylim(0, 6)  # same scale for v0 and v1, so they can be compared
+graph2_df.plot(kind="line",
+               x="step",
+               y="owners",
+               legend=False,
+               ax=axes[1],
+               color="tab:orange",
+               title="Hosts who still own a place")
+axes[1].set_xlabel("Month")
+axes[1].set_ylabel("Number of hosts owning at least one place")
+axes[1].set_ylim(0, 105)  # 100 hosts in total, with a little room above the line
+fig.suptitle("How prices and ownership change over 15 years")
+plt.tight_layout()
 plt.savefig("reports/graph2_v0.png")
-plt.close() # start the next graph with a clean figure
-
-
+plt.close()
