@@ -2,14 +2,17 @@ import random
 
 #creates the Place class which is used to create the place objects used in the simulation
 class Place:
-    #initialises each property with its ID, owner ID and teh city it is in
+    """A listing on the city grid: its location, area, nightly rate, price history and occupancy."""
+    #initialises each property with its ID, owner ID and the city it is in
     def __init__(self, place_id, host_id, city):
+        """Store the listing's id, its owner's id and the city it belongs to."""
         self.place_id = place_id
         self.host_id = host_id
         self.city = city
 
     def setup(self):
-        #calculates the row and colunm of the place in the city grid based on its ID
+        """Work out the neighbours and area, draw a nightly rate for the area, and start the price history at 900 times the rate."""
+        #calculates the row and column of the place in the city grid based on its ID
         row = self.place_id // self.city.size
         col = self.place_id % self.city.size
 
@@ -20,7 +23,7 @@ class Place:
         for i in [-1, 0, 1]:
             for j in [-1, 0, 1]:
 
-                #skips the propertys own position
+                #skips the property's own position
                 if i == 0 and j == 0:
                     continue
 
@@ -33,7 +36,7 @@ class Place:
                         0 <= new_col < self.city.size):
                     # converts the neighbours grid position into its ID
                     neighbour_id = new_row * self.city.size + new_col
-                    # adds the neighbours ID to teh neighbours list
+                    # adds the neighbours ID to the neighbours list
                     self.neighbours.append(neighbour_id)
 
         # assigns the property to one of the four city areas
@@ -47,7 +50,7 @@ class Place:
                 self.area = 2
             else:
                 self.area = 3
-        # generates a random nightly rental rate within the propertys area range
+        # generates a random nightly rental rate within the property's area range
         self.rate = random.randint(
             self.city.area_rates[self.area][0],
             self.city.area_rates[self.area][1]
@@ -58,6 +61,7 @@ class Place:
 
     # Updates the number of days the property is occupied each month
     def update_occupancy(self):
+        """Draw this month's occupied days: 5-15 if the rate is above the area's average rate, otherwise 10-20."""
 
         # Creates a list of rental rates for all properties in the same area
         rates = []
