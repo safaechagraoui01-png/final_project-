@@ -1,5 +1,6 @@
 # final_project-
 
+## Group
 - Emily Armstrong : emilyyarmstrong
 - Safae Chagraoui : safaechagraoui01-png
 - Carlos Molina :  Molina137
@@ -34,7 +35,20 @@ Data setup:
 ## Changes and reasons: Part 1
 **Rule change**
 - **Original rule (runs by default):** a host bids all its profits on a neighbouring place, and the winner pays its whole bid. This makes prices spiral: the average price goes from about 216,000 to 5.4 million in 15 years (`graph2_v0.png`).
-- **First idea, dropped:** bidding halfway between the asking price and profits. It slowed prices (about 1.2 million) but changed little else, so we looked for a rule with a more interesting effect.
+- **First idea, dropped:** bidding halfway between the asking price and profits. It slowed prices (about 1.2 million) but it only changed how much hosts bid, not how the market works, so we looked for a rule that changes how the winner of a bid is chosen and what they pay.
 - **New rule (`graph2_v1.png`):** a second-price auction in `approve_bids()` in `city.py`. The winner pays the highest competing bid for that place, or the asking price if nobody else bid, and never more than its own bid. We put it in `approve_bids()` because that is where the market decides who wins and at what price.
-- **What it changes:** the average price only reaches about 0.94 million and there are about four times as many sales. But fewer hosts end up owning places (36 instead of 46), with the biggest owning 5 to 7. Cheaper prices come with more concentrated ownership, because winners keep more money and can buy again sooner.
+- **What it changes:** the average price only reaches about 1.17 million instead of 5.4 million. But fewer hosts end up owning places (34 instead of 46), with the biggest owning 5 properties instead of 4. Cheaper prices come with more concentrated ownership, because winners pay less than their full profits, so they keep money and can afford to buy again sooner.
 - **To reproduce `graph2_v1.png`:** uncomment the 9 v1 lines in `approve_bids()` in `src/final_project/city.py`, and change the graph2 `savefig` name in `main.py` to `reports/graph2_v1.png`.
+
+
+**Fixes and other changes**
+- `execute_transactions()`: fixed so the seller is paid and the place moves from the seller's assets to the buyer's.
+- `main.py`: added the missing imports and removed a wrong import line; the wealth table is now built once after the loop instead of inside it.
+- `graph1`: wealth shown in millions, bars sorted, legend in area order 0 to 3, wider figure, so it is readable.
+- `graph2`: two panels (average price and number of owners), because the new rule's main effect is on who owns the places, not only on prices.
+- Docstrings and comments added to every class and method, and typos fixed.
+- `.gitignore`: ignores the data files, `__pycache__`, `.ipynb_checkpoints`, `.vscode` and `.DS_Store`, so only code and results are committed.
+
+## Pull requests
+- `part2` → `main`: the Part 2 notebook and graph3. Opened by Emily, reviewed and merged by Carlos.
+- `part1` → `main`: the classes, `main.py` and graphs 1 and 2. Opened by Jacob, reviewed and merged by Carlos.
