@@ -40,6 +40,11 @@ Data setup:
 - **What it changes:** the average price only reaches about 1.17 million instead of 5.4 million. But fewer hosts end up owning places (34 instead of 46), with the biggest owning 5 properties instead of 4. Cheaper prices come with more concentrated ownership, because winners pay less than their full profits, so they keep money and can afford to buy again sooner.
 - **To reproduce `graph2_v1.png`:** uncomment the 9 v1 lines in `approve_bids()` in `src/final_project/city.py`, and change the graph2 `savefig` name in `main.py` to `reports/graph2_v1.png`.
 
+**Design choices**
+- Grid numbering: `place_id = row * size + col`, with row 0 at the bottom, so the areas match the brief (0 bottom-left, 1 bottom-right, 2 top-left, 3 top-right).
+- `approve_bids()` puts the bids in a DataFrame sorted by spread, highest first, as the brief says, then approves each bid only if the buyer hasn't bought and the place hasn't been sold this month (tracked with two sets). It returns an empty list when there are no bids, because an empty DataFrame has no "spread" column to sort by.
+- `random.seed(2026)` is set before `city.initialize()`, because `setup()` draws the nightly rates, so every run gives the same results.
+- Host wealth = current profits + the latest sale price of every place the host owns (the price at the largest step key).
 
 **Fixes and other changes**
 - `execute_transactions()`: fixed so the seller is paid and the place moves from the seller's assets to the buyer's.
