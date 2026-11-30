@@ -57,3 +57,35 @@ Data setup:
 ## Pull requests
 - `part2` → `main`: the Part 2 notebook and graph3. Opened by Emily, reviewed and merged by Carlos.
 - `part1` → `main`: the classes, `main.py` and graphs 1 and 2. Opened by Jacob, reviewed and merged by Carlos.
+
+## Changes and reasons: Part 2
+**Research Question**
+Our research question was based on " Are listings controlled by few hosts?" (compared across cities). We wanted to focus on the concentration of Airbnb property ownership, particularly whether a relatively small number of hosts control a large share of entire-home listings, therefore, our research question is : What share of active entire-home listings in Sydney and Melbourne is held by hosts with many listings, and does this differ between the two cities?
+
+**Data and filters**
+Our analysis uses two datasets obtained from Inside Airbnb, an independent project providing publicly available data on Airbnb listings.
+
+Both datasets correspond to the 16 September 2026 release and cover two Australian cities:
+
+- Melbourne, Australia:[Listings dataset](https://data.insideairbnb.com/australia/vic/melbourne/2026-09-16/data/listings.csv.gz)
+- Sydney, Australia:[Listings dataset](https://data.insideairbnb.com/australia/nsw/sydney/2026-09-16/data/listings.csv.gz)
+
+Using datasets from the same release date allows us to compare the two cities within the same period.
+
+To ensure that the analysis remains consistent with our research question, we apply the following filters:
+
+1. Property type: We retain only listings classified as "Entire home/apt", excluding private rooms, shared rooms and other accommodation types. This allows us to focus specifically on entire-home Airbnb properties.
+
+2. Listing activity: We restrict the analysis to active listings, excluding properties that do not meet our activity criteria. This ensures that the comparison focuses on listings participating in the Airbnb market.
+
+The resulting datasets are used to examine how entire-home listings are distributed across hosts of different sizes and whether ownership concentration differs between Melbourne and Sydney.
+
+**Host size groups**
+
+Hosts were classified into three groups based on the number of active entire-home Airbnb listings they control in each city:
+
+- 1 listing: hosts managing exactly one active entire-home listing.
+- 2 to 9 listings: hosts managing between two and nine active entire-home listings.
+- 10+ listings: hosts managing ten or more active entire-home listings.
+
+These categories allow us to compare the share of listings controlled by individual hosts, smaller multi-listing hosts, and larger hosts. We use the same classification for Melbourne and Sydney to make the comparison consistent.
