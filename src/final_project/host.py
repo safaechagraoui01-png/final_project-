@@ -2,8 +2,9 @@
 
 class Host:
     """A property owner who earns rental income and bids for adjacent places."""
-
+    
     def __init__(self, host_id, place, city, profits=0):
+        """Start with one place, its area, and the given profits (default 0)."""
         self.host_id = host_id
         self.city = city
         self.profits = profits
