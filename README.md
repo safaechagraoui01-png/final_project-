@@ -89,3 +89,35 @@ Hosts were classified into three groups based on the number of active entire-hom
 - 10+ listings: hosts managing ten or more active entire-home listings.
 
 These categories allow us to compare the share of listings controlled by individual hosts, smaller multi-listing hosts, and larger hosts. We use the same classification for Melbourne and Sydney to make the comparison consistent.
+
+## Central Council Comparison (Conditioning)
+
+To strengthen the comparison between Sydney and Melbourne, we repeated the analysis using only listings located within the central councils of each city: the City of Sydney and the City of Melbourne.
+
+This additional comparison allows us to examine areas with more similar characteristics, particularly in terms of tourism, population density and demand for short-term accommodation. By focusing on the central councils, we reduce the influence of differences between the wider metropolitan areas and can better assess whether listing concentration differs in the cities' main tourist and commercial areas.
+
+The results of this comparison are used to determine whether the patterns observed across the entire cities remain consistent when the analysis is restricted to their central areas.
+
+## Technical Improvements and Reproducibility
+
+Several adjustments were made to improve the consistency, presentation and reproducibility of the analysis:
+
+1. **Standardised file paths:** Dataset filenames were standardised to `data/sydney_listings.csv` and `data/melbourne_listings.csv`. This ensures that all group members can run the code using the same file structure across different laptops.
+
+2. **Graph output location:** Graph 3 was saved to `../reports/graph3.png` rather than within the notebooks folder, ensuring that visual outputs are stored in the appropriate reports directory.
+
+3. **Consistent graph scales:** Both panels of Graph 3 were given a shared y-axis. This allows the concentration levels in Sydney and Melbourne to be compared directly using the same scale, making differences between the two cities easier to interpret.
+
+4. **Course-related methods:** Methods outside the course content were replaced with `groupby()` and `transform()`. This ensures that the analysis uses programming techniques covered throughout the course and remains consistent with the group's approach.
+
+These improvements make the analysis easier to reproduce, interpret and compare across different working environments.
+
+## Findings and Analysis
+
+The results show that hosts managing 10 or more active entire-home listings control approximately one-third of the market in both cities when examining the entire metropolitan areas. In Sydney, these hosts control 33.9% of active entire-home listings, compared with 33.5% in Melbourne. This indicates that the overall concentration of listings among larger hosts is relatively similar across the two cities, with only a small difference of 0.4 percentage points.
+
+However, when restricting the analysis to the central councils, a more noticeable difference emerges. In the City of Melbourne, hosts with 10 or more listings control 43.2% of active entire-home listings, compared with 36.7% in the City of Sydney. This represents a difference of 6.5 percentage points, suggesting that Melbourne's central Airbnb market is more concentrated among larger hosts than Sydney's.
+
+One possible explanation for this difference is the contrasting short-term rental regulations in the two cities. Sydney has a 180-night annual cap on non-hosted short-term rentals, which may limit the ability of larger operators to maintain properties as full-time short-term rentals. Melbourne does not have an equivalent annual night cap, potentially allowing larger operators to maintain a greater share of the market. The results are therefore consistent with the possibility that Sydney's restrictions contribute to lower concentration among larger hosts in its central area.
+
+Overall, the findings demonstrate that although the two cities have similar levels of listing concentration across their wider metropolitan areas, differences become more apparent when examining their central councils. This highlights the importance of considering geographical differences when analysing Airbnb ownership concentration. However, the results represent a snapshot of two cities and cannot establish a direct causal relationship between regulation and listing concentration. Other factors, including tourism demand, housing market conditions and property ownership patterns, may also contribute to the observed differences.
