@@ -79,7 +79,8 @@ To strengthen the comparison, we repeated the analysis using only listings in th
 **Technical improvements and reproducibility**
 1. **Standardised file paths:** dataset filenames were standardised to `data/sydney_listings.csv` and `data/melbourne_listings.csv`, so everyone can run the code with the same file structure.
 2. **Graph output location:** graph 3 is saved to `../reports/graph3.png` rather than inside the notebooks folder.
-3. **Course methods:** host sizes are counted with `groupby()` and `transform()`, which we covered in the course.
+3. **Same y-axis scale:** both panels of graph 3 use a y-axis from 0 to 50%, so the whole city and the central councils can be compared directly.
+4. **Course methods:** host sizes are counted with `groupby()` and `transform()`, which we covered in the course.
 
 **Findings and analysis**
 Across the whole metropolitan areas, hosts with 10 or more active entire-home listings control about one-third of the market in both cities: 33.9% in Sydney and 33.5% in Melbourne, a difference of only 0.4 percentage points.
